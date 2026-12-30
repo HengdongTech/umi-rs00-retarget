@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skye 034 · 双腕朝向核对</title>
+<style>
+*{box-sizing:border-box}body{background:#e9eff3;margin:0;color:#162b40;font:16px/1.5 "Noto Sans CJK SC","Microsoft YaHei",sans-serif}main{margin:auto;width:min(1440px,100%);padding:14px 22px}header,nav,.switch,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:10px}h1{font-size:21px;letter-spacing:.03em;margin:0}small{font-size:14px;color:#4b6278}button,a{font:inherit;color:inherit;cursor:pointer}button{border:1px solid #c3d2dc;border-radius:6px;background:white;padding:6px 13px}button:hover{border-color:#008487}button[aria-pressed=true]{background:#146967;color:white;border-color:#146967}button:focus-visible,a:focus-visible{outline:3px solid #c45a18}section{background:#fff;border:1px solid #d3dee7;border-radius:10px;overflow:hidden}video,img{display:block;width:100%;max-height:calc(100vh - 207px);min-height:180px;object-fit:contain}video{background:#f8fbfd}nav{padding:12px 16px;border-top:1px solid #deeaef;justify-content:space-between;font-size:15px}nav span{margin-right:4px;color:#4b6278}nav .switch{gap:6px}footer{margin:10px 0;justify-content:space-between;font-size:15px}a{color:#116768;text-underline-offset:4px}strong{color:#a64a1c} [hidden]{display:none!important}@media(max-width:850px){main{padding:8px}button{padding:6px 9px;font-size:14px}video,img{max-height:none;min-height:0}nav{padding:8px}footer{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Skye 034　<small>17 轴离线预览</small></h1>
+<div class="switch"><button type="button" data-mode="movie" aria-pressed="true">全身与双腕</button><button type="button" data-mode="mount" aria-pressed="false">180° 与 0° 对照</button></div>
+</header>
+<section id="movie">
+<video id="clip" controls muted playsinline preload="metadata" poster="pose_00000.png" src="skye_034_1x.mp4">请使用本地播放器打开 MP4 文件。</video>
+<nav>
+<div class="switch"><span>定位</span><button data-at="0">过渡起点</button><button data-at="25">过渡中段</button><button data-at="49.68">正片开始</button><button data-at="91">双臂靠近</button><button data-at="182.2">终点</button></div>
+<div class="switch"><span>速度</span><button data-rate=".5">0.5×</button><button data-rate="1" aria-pressed="true">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button></div>
+</nav>
+</section>
+<section id="mount" hidden>
+<a href="mount_comparison.png" target="_blank" rel="noopener"><img src="mount_comparison.png" alt="第 034 集过渡起点左右腕的相机位置。180 度模型在腕轴上方，0 度示意在下方。"></a>
+<nav>保持双腕起点关节角不变。右列仅展示假设的安装方向。<a href="mount_comparison.png" target="_blank" rel="noopener">查看原尺寸图片</a></nav>
+</section>
+<footer><span><strong>请先核对实机安装方向。</strong>　紫点为相机镜头投影，蓝点为法兰中心。左右以机器人自身为准。</span><a href="skye_034_1x.mp4">打开完整视频</a></footer>
+</main>
+<script>
+const clip=document.querySelector('#clip')
+function pressed(selector,active) {
+  document.querySelectorAll(selector).forEach(el=>el.setAttribute('aria-pressed',String(active(el))))
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+  clip.pause()
+  for(const name of ['movie','mount'])document.getElementById(name).hidden=name!==b.dataset.mode
+  pressed('[data-mode]',el=>el===b)
+})
+document.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{
+  clip.pause()
+  clip.currentTime=Number(b.dataset.at)
+})
+document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{clip.playbackRate=Number(b.dataset.rate)})
+clip.onratechange=()=>pressed('[data-rate]',el=>Number(el.dataset.rate)===clip.playbackRate)
+</script>
+</body>
+</html>

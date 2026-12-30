@@ -1,0 +1,39 @@
+<div id="skye-034-recorded" style="display:grid;gap:12px;min-width:0">
+  <div id="skye-l2-samples" data-visualize-await-ready></div>
+  <div id="skye-hand-samples" data-visualize-await-ready></div>
+</div>
+<script type="module">
+import * as Plot from "https://persistent.oaistatic.com/plugins/visualize/charts/1.13.7/plot.js"
+// Load the private measurement series locally. No measurements are embedded.
+const response = await fetch("./rs00-measured.json")
+if (!response.ok) {
+  document.getElementById("skye-l2-samples").textContent = "需要本地 rs00-measured.json 记录。"
+  throw new Error("Local measurements unavailable")
+}
+const values = await response.json()
+const speed = values.left.map(([ms,v]) => ({ms,v}))
+const opening = values.hand.flatMap(([sec,l,r])=>[{sec,value:l,side:"左爪"},{sec,value:r,side:"右爪"}])
+const event=speed[speed.length-1]
+Plot.mount(document.getElementById("skye-l2-samples"),{
+  title:"左臂 L2 实测速度",
+  height:210,marginLeft:52,marginRight:18,
+  x:{label:"发出模式切换请求后（ms）",domain:[0,90],ticks:5},
+  y:{label:"速度（°/s）",domain:[-1.25,.65],grid:true,ticks:4},
+  marks:[
+    Plot.ruleY([0],{stroke:"currentColor",strokeOpacity:.3}),
+    Plot.ruleY([-.5,.5],{stroke:"currentColor",strokeOpacity:.65,strokeDasharray:"4,4"}),
+    Plot.text([{ms:3,v:.5,msg:"历史参考值 ±0.5"}],{x:"ms",y:"v",text:"msg",dy:-9,textAnchor:"start"}),
+    Plot.dot(speed,{x:"ms",y:"v",r:4,fill:"var(--viz-series-1)",tip:true}),
+    Plot.dot([event],{x:"ms",y:"v",r:5,fill:"var(--destructive)"}),
+    Plot.text([event],{x:"ms",y:"v",text:()=>event.v.toFixed(3)+" · 记录末帧",dx:-11,textAnchor:"end"})
+  ]
+})
+Plot.mount(document.getElementById("skye-hand-samples"),{
+  title:"本次双爪实测开度 · 仅预张开阶段",
+  height:185,marginLeft:52,marginRight:18,
+  x:{label:"预张开记录时间（秒）",ticks:5},
+  y:{label:"开度（%）",domain:[45,104],grid:true,ticks:4},
+  color:{legend:true,domain:["左爪","右爪"]},
+  marks:[Plot.lineY(opening,{x:"sec",y:"value",stroke:"side",tip:true})]
+})
+</script>
