@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+*.pem
+*.key
+*.bundle
+*.zip
+*.log
+/runs/
+/prepared/skye_rs00/repeat_034/ros_mock/mock
+/gento-neck-replay-10/videos/
