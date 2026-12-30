@@ -1,8 +1,8 @@
 # Gento Skye 原平行夹爪模型存档
 
-平行夹爪 URDF（本地文件） · 压缩包原始整机 URDF（本地文件） · [生成脚本](../../robot_description.py)
+[平行夹爪 URDF](skye_parallel.urdf) · 压缩包原始整机 URDF（本地文件） · [生成脚本](../../robot_description.py)
 
-升降 660 毫米、双臂零位和夹爪全开时的整机与腕部（本地文件）
+![平行夹爪预览](preview.png)
 
 ## 文件来源
 
@@ -31,7 +31,7 @@ SDK `C_SDK/Kinematics/SkyeBodyKinematics/FXSkyeBodyKinematics.cpp` 第 7 行使�
 
 ## 夹爪参考点
 
-末端与指尖中点（本地文件）
+![末端与指尖中点](tcp_geometry.png)
 
 `arm_tcp_L/R` 与对应的 `TCP_Link_L/R` 重合，已包含 95 毫米腕端距离。按用户指定，`finger_tcp_L/R` 取两个最前端指尖的中点，相对各自 `arm_tcp` 沿局部 +Z 平移 169.25 毫米。STL 顶点给出的最大 Z 约为 169.247 毫米。指腹面积中心约 122.02 毫米，仅作比较。
 

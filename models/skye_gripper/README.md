@@ -1,16 +1,20 @@
 # Gento Skye v2.0 搭载千觉 RS00
 
-项目 URDF（本地文件） · 独立 ZIP（本地文件） · 修正版过渡和正片预览（本地文件）
+[项目 URDF](skye_replay.urdf) · [网格与上游文件](source/) · [平行夹爪对照版](skye_parallel.urdf)
 
-Skye v2.0 全身及左右 RS00 腕部（本地文件）
+![Skye v2.0 全身及左右 RS00 腕部](rs00_assembly.png)
 
 ## 如何加载
 
-项目使用 `skye_replay.urdf`，网格搜索目录为本目录下的 `source/`。独立 ZIP 含 103 个 STL，解压后将 `Gento_Skye_v2_RS00.urdf` 与 `meshes/` 放在同一层。Pinocchio 加载独立版几何时，向 `buildGeomFromUrdf` 传入 `package_dirs=[解压目录的绝对路径]`。两版模型仅网格路径格式不同。
+项目使用 `skye_replay.urdf`，网格搜索目录为本目录下的 `source/`。如需独立 ZIP，可在备有配套 SDK 配置的环境里从项目根目录运行 `python3 robot_description.py --archive` 生成。ZIP 含 103 个 STL，解压后将 `Gento_Skye_v2_RS00.urdf` 与 `meshes/` 放在同一层。Pinocchio 加载独立版几何时，向 `buildGeomFromUrdf` 传入 `package_dirs=[解压目录的绝对路径]`。两版模型仅网格路径格式不同。
+
+## 来源与许可
+
+机身及手臂来自项目使用的 Gento Skye V2.0 模型包，参见 [Gento 仿真资源](https://docs.gentorobotics.ai/zh-CN/resources/downloads/)。该包内未附单独的再分发许可声明。RS00 组件的 [MIT 许可](source/taccap_slave_rs00_description/LICENSE)与[第三方声明](source/taccap_slave_rs00_description/NOTICE.md)仅适用于相应组件。装配和限位修改见下文。
 
 ## 装配约定
 
-- 使用用户提供的 `/home/nvidia/Downloads/Gento Skye urdf(gripper).rar` 中的整机文件（本地文件）。原始文件保持不变。[生成程序](../../robot_description.py)把两侧肩部相对腰部的安装高度统一为 433.5 毫米，左肩首轴按指定 SDK 设置为 ±170°。缺失的右侧 TCP 网格沿用同包整机副本。
+- 使用用户提供的 `/home/nvidia/Downloads/Gento Skye urdf(gripper).rar` 中的[整机文件](source/Gento%20Skye%20urdf/urdf/Gento%20Skye%20urdf.urdf)。原始文件保持不变。[生成程序](../../robot_description.py)把两侧肩部相对腰部的安装高度统一为 433.5 毫米，左肩首轴按指定 SDK 设置为 ±170°。缺失的右侧 TCP 网格沿用同包整机副本。
 - 每侧从 `TCP_Link` 起卸下原平行夹爪、支架和配套腕部相机，换成千觉原厂各自的左右模型，包含转接件、电机、相机和旋转手指。标准模型的 `arm_tcp_L/R` 分别与 `TCP_Link_L/R` 重合，腕部已含 95 毫米。转接件在此处绕 Z 轴旋转 180°，模型自身包含 12 毫米厚度。
 - `finger_tcp_L/R` 与各侧 `taccap_eef_link` 重合，取千觉定义的闭合指尖前端中心。相对 `arm_tcp` 平移 (−34.85, 0, 221.25775) 毫米，绕 Z 轴旋转 180°。此坐标固定，夹爪全开时指尖实际位置随转角改变。详见[千觉坐标定义](source/taccap_slave_rs00_description/docs/TACCAP_FLANGE_FRAMES-zh.md)。[平行夹爪版](PARALLEL.md)的 169.25 毫米偏移只用于原装平行夹爪。
 - 每个 RS00 的右指为主动关节，左指按 −1 倍跟随。全开时两指依次为左 −0.50474922、右 +0.50474922 弧度。所有回放检查按全开空载处理，夹爪开合目标保存在轨迹中。程序不控制夹爪、底盘、头部。

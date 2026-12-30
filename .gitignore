@@ -12,7 +12,7 @@ __pycache__/
 /runs/
 /prepared/skye_rs00/repeat_034/ros_mock/mock
 /gento-neck-replay-10/videos/
-# This public repository contains only source, tests and documentation.
+# Keep new recordings and unreviewed models private. Only tracked reference assets are published.
 *.json
 *.jsonl
 *.csv

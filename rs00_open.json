@@ -1,0 +1,80 @@
+{
+  "robot": "V3.0_M6SC-696-V4.0",
+  "mount": "RS00",
+  "source": "open gripper model with adapter",
+  "frame": "SDK flange origin at 95 mm",
+  "units": [
+    "kg",
+    "mm",
+    "kg m^2"
+  ],
+  "left_tool": [
+    0.965,
+    -24.373018697775,
+    -0.20013483109,
+    68.409583124496,
+    0.007256224677,
+    0.0,
+    0.001695504325,
+    0.007430235531,
+    0.0,
+    0.002083582908
+  ],
+  "right_tool": [
+    0.965,
+    -24.373018697775,
+    0.200134831362,
+    68.409583124496,
+    0.007256224677,
+    0.0,
+    0.001695504325,
+    0.007430235531,
+    0.0,
+    0.002083582908
+  ],
+  "order": [
+    "mass_kg",
+    "cx_mm",
+    "cy_mm",
+    "cz_mm",
+    "Ixx",
+    "Ixy",
+    "Ixz",
+    "Iyy",
+    "Iyz",
+    "Izz"
+  ],
+  "full_model": {
+    "left_tool": [
+      0.965,
+      -24.373018697775,
+      -0.20013483109,
+      68.409583124496,
+      0.007256224677,
+      -9.694209e-06,
+      0.001695504325,
+      0.007430235531,
+      5.789405e-06,
+      0.002083582908
+    ],
+    "right_tool": [
+      0.965,
+      -24.373018697775,
+      0.200134831362,
+      68.409583124496,
+      0.007256224677,
+      9.694209e-06,
+      0.001695504325,
+      0.007430235531,
+      -5.789405e-06,
+      0.002083582908
+    ]
+  },
+  "approximation": "左右镜像取平均，仅将 Ixy 和 Iyz 置零，保留 Ixz 和各侧质心。",
+  "profile": "taccap_rs00_open_v042",
+  "installation_calibration_verified": false,
+  "source_url": "https://github.com/XenseRobotics-AI/xtac-umi-description/tree/v0.4.2/ros/taccap_slave_rs00_description/urdf",
+  "source_commit": "1a01220cd1430b93b71a39f658deca9c457f066d",
+  "note": "共用标称负载。两侧均为全开空载，含相机和转接件。full_model 保留官方惯量，顶层采用项目原有控制器近似。未进行本机安装标定。",
+  "project_urdf_sha256": "7e867dc3e1cc9baa8cd89bb2b148c9fd23808e2b094daaf4015f6cadc980e223"
+}

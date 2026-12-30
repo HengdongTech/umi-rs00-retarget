@@ -1,0 +1,332 @@
+{
+  "codebase_version": "v3.0",
+  "robot_type": "xtac_umi",
+  "collection_stack": "taccap-collector",
+  "tcp_frame_convention": "mirrored-v1",
+  "headset_mount": "head",
+  "total_episodes": 307,
+  "total_frames": 86573,
+  "total_tasks": 1,
+  "chunks_size": 1000,
+  "data_files_size_in_mb": 100,
+  "video_files_size_in_mb": 200,
+  "fps": 30,
+  "splits": {
+    "train": "0:307"
+  },
+  "data_path": "data/chunk-{chunk_index:03d}/file-{file_index:03d}.parquet",
+  "video_path": "videos/{video_key}/chunk-{chunk_index:03d}/file-{file_index:03d}.mp4",
+  "features": {
+    "action": {
+      "dtype": "float32",
+      "names": [
+        "left_tcp.x",
+        "left_tcp.y",
+        "left_tcp.z",
+        "left_tcp.r1",
+        "left_tcp.r2",
+        "left_tcp.r3",
+        "left_tcp.r4",
+        "left_tcp.r5",
+        "left_tcp.r6",
+        "left_gripper.pos",
+        "right_tcp.x",
+        "right_tcp.y",
+        "right_tcp.z",
+        "right_tcp.r1",
+        "right_tcp.r2",
+        "right_tcp.r3",
+        "right_tcp.r4",
+        "right_tcp.r5",
+        "right_tcp.r6",
+        "right_gripper.pos",
+        "head.x",
+        "head.y",
+        "head.z",
+        "head.r1",
+        "head.r2",
+        "head.r3",
+        "head.r4",
+        "head.r5",
+        "head.r6"
+      ],
+      "shape": [
+        29
+      ]
+    },
+    "observation.state": {
+      "dtype": "float32",
+      "names": [
+        "left_tcp.x",
+        "left_tcp.y",
+        "left_tcp.z",
+        "left_tcp.r1",
+        "left_tcp.r2",
+        "left_tcp.r3",
+        "left_tcp.r4",
+        "left_tcp.r5",
+        "left_tcp.r6",
+        "left_gripper.pos",
+        "right_tcp.x",
+        "right_tcp.y",
+        "right_tcp.z",
+        "right_tcp.r1",
+        "right_tcp.r2",
+        "right_tcp.r3",
+        "right_tcp.r4",
+        "right_tcp.r5",
+        "right_tcp.r6",
+        "right_gripper.pos",
+        "head.x",
+        "head.y",
+        "head.z",
+        "head.r1",
+        "head.r2",
+        "head.r3",
+        "head.r4",
+        "head.r5",
+        "head.r6"
+      ],
+      "shape": [
+        29
+      ]
+    },
+    "observation.tracker_confidence": {
+      "dtype": "float32",
+      "names": [
+        "left_tracker.confidence",
+        "right_tracker.confidence"
+      ],
+      "shape": [
+        2
+      ]
+    },
+    "observation.images.head_left": {
+      "dtype": "video",
+      "shape": [
+        960,
+        1280,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channels"
+      ],
+      "info": {
+        "video.height": 960,
+        "video.width": 1280,
+        "video.codec": "h264",
+        "video.pix_fmt": "yuv420p",
+        "video.is_depth_map": false,
+        "video.fps": 30,
+        "video.channels": 3,
+        "has_audio": false,
+        "video.video_backend": "pyav"
+      }
+    },
+    "observation.images.head_right": {
+      "dtype": "video",
+      "shape": [
+        960,
+        1280,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channels"
+      ],
+      "info": {
+        "video.height": 960,
+        "video.width": 1280,
+        "video.codec": "h264",
+        "video.pix_fmt": "yuv420p",
+        "video.is_depth_map": false,
+        "video.fps": 30,
+        "video.channels": 3,
+        "has_audio": false,
+        "video.video_backend": "pyav"
+      }
+    },
+    "observation.images.left_tactile_left": {
+      "dtype": "video",
+      "shape": [
+        400,
+        700,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channels"
+      ],
+      "info": {
+        "video.height": 400,
+        "video.width": 700,
+        "video.codec": "h264",
+        "video.pix_fmt": "yuv420p",
+        "video.is_depth_map": false,
+        "video.fps": 30,
+        "video.channels": 3,
+        "has_audio": false,
+        "video.video_backend": "pyav"
+      }
+    },
+    "observation.images.left_tactile_right": {
+      "dtype": "video",
+      "shape": [
+        400,
+        700,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channels"
+      ],
+      "info": {
+        "video.height": 400,
+        "video.width": 700,
+        "video.codec": "h264",
+        "video.pix_fmt": "yuv420p",
+        "video.is_depth_map": false,
+        "video.fps": 30,
+        "video.channels": 3,
+        "has_audio": false,
+        "video.video_backend": "pyav"
+      }
+    },
+    "observation.images.left_wrist": {
+      "dtype": "video",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channels"
+      ],
+      "info": {
+        "video.height": 480,
+        "video.width": 640,
+        "video.codec": "h264",
+        "video.pix_fmt": "yuv420p",
+        "video.is_depth_map": false,
+        "video.fps": 30,
+        "video.channels": 3,
+        "has_audio": false,
+        "video.video_backend": "pyav"
+      }
+    },
+    "observation.images.right_tactile_left": {
+      "dtype": "video",
+      "shape": [
+        400,
+        700,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channels"
+      ],
+      "info": {
+        "video.height": 400,
+        "video.width": 700,
+        "video.codec": "h264",
+        "video.pix_fmt": "yuv420p",
+        "video.is_depth_map": false,
+        "video.fps": 30,
+        "video.channels": 3,
+        "has_audio": false,
+        "video.video_backend": "pyav"
+      }
+    },
+    "observation.images.right_tactile_right": {
+      "dtype": "video",
+      "shape": [
+        400,
+        700,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channels"
+      ],
+      "info": {
+        "video.height": 400,
+        "video.width": 700,
+        "video.codec": "h264",
+        "video.pix_fmt": "yuv420p",
+        "video.is_depth_map": false,
+        "video.fps": 30,
+        "video.channels": 3,
+        "has_audio": false,
+        "video.video_backend": "pyav"
+      }
+    },
+    "observation.images.right_wrist": {
+      "dtype": "video",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "names": [
+        "height",
+        "width",
+        "channels"
+      ],
+      "info": {
+        "video.height": 480,
+        "video.width": 640,
+        "video.codec": "h264",
+        "video.pix_fmt": "yuv420p",
+        "video.is_depth_map": false,
+        "video.fps": 30,
+        "video.channels": 3,
+        "has_audio": false,
+        "video.video_backend": "pyav"
+      }
+    },
+    "timestamp": {
+      "dtype": "float32",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "frame_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "episode_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    },
+    "task_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "names": null
+    }
+  }
+}

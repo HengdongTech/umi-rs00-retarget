@@ -1,0 +1,8 @@
+# Preserve exact bytes for pinned model, profile and dataset digests.
+/models/skye_gripper/**/*.urdf -text
+/models/skye_gripper/**/*.STL binary
+/models/skye_gripper/**/*.stl binary
+/rs00_open.json -text
+*.npz binary
+*.parquet binary
+*.csv -text
