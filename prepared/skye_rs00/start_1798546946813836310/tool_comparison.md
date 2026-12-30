@@ -22,7 +22,7 @@
 
 [千觉的来源说明](https://github.com/XenseRobotics-AI/xtac-umi-description/blob/v0.4.2/ros/taccap_slave_rs00_description/NOTICE.md#L12-L15)说明右爪质量来自称重，质心与惯量来自 CAD。左爪的动力学数据由右爪镜像得到。每侧本体 199 g、电机 397 g、手指各 158 g、相机 18 g，合计 930 g。转接件另加 35 g，合计 965 g。
 
-以下为静态全开、空载、带相机和转接件的**模型计算值**。按[千觉安装坐标约定](https://github.com/XenseRobotics-AI/xtac-umi-description/blob/v0.4.2/docs/TACCAP_FLANGE_FRAMES-zh.md#L12-L29)，安装角由装配决定。采用[项目 Skye v2.0 装配](../../../robot_description.py#L130-L133)中的绕法兰 Z 轴 180°，以 `arm_tcp` 端面中心为原点。12 mm 转接件已计入。将每个连杆的惯量旋转到法兰轴向，再按平行轴定理移到端面原点并相加。若真机安装角不同，需重新变换质心和惯量。
+以下为静态全开、空载、带相机和转接件的**模型计算值**。按[千觉安装坐标约定](https://github.com/XenseRobotics-AI/xtac-umi-description/blob/v0.4.2/docs/TACCAP_FLANGE_FRAMES-zh.md#L12-L29)，安装角由装配决定。采用[项目 Skye v2.0 装配](../../../umi_replay/kinematics/robot_description.py#L130-L133)中的绕法兰 Z 轴 180°，以 `arm_tcp` 端面中心为原点。12 mm 转接件已计入。将每个连杆的惯量旋转到法兰轴向，再按平行轴定理移到端面原点并相加。若真机安装角不同，需重新变换质心和惯量。
 
 | 量 | 左侧 | 右侧 |
 |---|---:|---:|
@@ -44,7 +44,7 @@
 在项目目录运行以下命令，使用本目录中的 Apex 版本记录、20:44 的控制器快照和诊断结果。命令不连接设备，不改变生效配置。
 
 ```bash
-OPENBLAS_NUM_THREADS=1 python3 -B control_034.py --compare-controller
+OPENBLAS_NUM_THREADS=1 python3 -B -m umi_replay.control.control_034 --compare-controller
 ```
 
 第 3 版和第 4 版每侧相差约 231 克，左右质心分别相距 30.169 和 30.163 毫米。对含过渡的 18,232 帧逐帧计算，两种模型对升降轴的重力载荷估算相差 4.530 N，腰部、左肩和右肩的重力矩差峰值分别为 2.322、1.159 和 1.162 N·m。结果只包含静态重力项，不含加速和接触力，不能代替现场测量或作为启动依据。
@@ -79,7 +79,7 @@ Apex Core 当前配置在 `~/.tj_config/apex-core/config.yaml` 的 `profiles.gen
 3. 现场完成同步后，断开 FXPlatform，确认其他控制软件已释放控制权、设备静止且运动范围清空，再在项目目录运行以下预检。它会临时选择并恢复空闲诊断通道。看到 BLOCKED 时保持停机。
 
 ```bash
-OPENBLAS_NUM_THREADS=1 python3 -B control_034.py --rs00-v2 --from-snapshot --inspect
+OPENBLAS_NUM_THREADS=1 python3 -B -m umi_replay.control.control_034 --rs00-v2 --from-snapshot --inspect
 ```
 
 20:22 的初始两份快照分别为 帧 90774（本地文件） 和 帧 92040（本地文件）。20:31 的起点、头部和驱动空闲检查已通过，负载检查阻止了后续完整实时预检。

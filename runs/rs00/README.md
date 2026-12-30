@@ -19,4 +19,4 @@
 
 ## 只读复核
 
-在第 000 集终点姿态、系统空闲且 SDK 端口未占用时，可从项目根目录运行 `OPENBLAS_NUM_THREADS=1 python3 rs00_payload.py verify`。它仅临时选择并恢复空闲诊断反馈通道，保存当前读数，不写负载。此目录的模型参数与回读数据不代表独立的实机标定记录。
+在第 000 集终点姿态、系统空闲且 SDK 端口未占用时，可从项目根目录运行 `OPENBLAS_NUM_THREADS=1 python3 -m umi_replay.grippers.rs00_payload verify`。它仅临时选择并恢复空闲诊断反馈通道，保存当前读数，不写负载。此目录的模型参数与回读数据不代表独立的实机标定记录。

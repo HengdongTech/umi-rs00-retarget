@@ -11,7 +11,7 @@
 
 ## 离线使用
 
-`mirrored_v1.py` 提取自第 034 集的 `corrected_034.py`，与 `retarget_034_offline.py` 的分侧换轴等价。输入为左手在前的浮点数组，形状为 `(N, 2, 4, 4)`。只依赖 NumPy。
+`mirrored_v1.py` 提取自第 034 集的 `umi_replay/planning/corrected_034.py`，与 `umi_replay/kinematics/retarget_034_offline.py` 的分侧换轴等价。输入为左手在前的浮点数组，形状为 `(N, 2, 4, 4)`。只依赖 NumPy。
 
 ```python
 import numpy as np

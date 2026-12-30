@@ -32,7 +32,7 @@
 
 ```bash
 cd /home/nvidia/Projects/umi_replay
-OPENBLAS_NUM_THREADS=1 python3 -B control_034.py --rs00-v2 --corrected --from-end --grippers --inspect
+OPENBLAS_NUM_THREADS=1 python3 -B -m umi_replay.control.control_034 --rs00-v2 --corrected --from-end --grippers --inspect
 ```
 
 运行时会连接控制器，检查各组状态、驱动、起始位置、工具负载和调度，临时选择并恢复诊断通道。预检不清错，不使能，不下发位置。若报告 BLOCKED，请保留快照并停止试跑。
@@ -43,7 +43,7 @@ OPENBLAS_NUM_THREADS=1 python3 -B control_034.py --rs00-v2 --corrected --from-en
 
 ```bash
 cd /home/nvidia/Projects/umi_replay
-OPENBLAS_NUM_THREADS=1 python3 -B control_034.py --rs00-v2 --corrected --from-end --grippers --execute
+OPENBLAS_NUM_THREADS=1 python3 -B -m umi_replay.control.control_034 --rs00-v2 --corrected --from-end --grippers --execute
 ```
 
 1. 等待程序重新检查 17 轴、双爪身份、标定、反馈和 30 秒空闲循环。等到现场启动提示后，在 90 秒内输入 `SKYE 034 RS00` 并回车。提前输入或输入原来的口令会取消。

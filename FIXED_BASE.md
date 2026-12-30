@@ -17,9 +17,9 @@
 
 ```bash
 source /opt/ros/humble/setup.bash
-python3 -m unittest test_fixed_base
-python3 render_full.py
-python3 full_replay.py
+python3 -m unittest tests.test_fixed_base
+python3 -m umi_replay.visualization.render_full
+python3 -m umi_replay.visualization.full_replay
 ```
 
-批量 IK 结果和上述八集录像不是同一集合。录像预览只使用项目已有视频和已核对的章节。旧 virtual_base.py 入口已停用，含非零底盘位移、偏航、轮速命令或虚拟底盘标记的文件将被拒绝。
+批量 IK 结果和上述八集录像不是同一集合。录像预览只使用项目已有视频和已核对的章节。旧 [virtual_base.py](umi_replay/kinematics/virtual_base.py) 入口已停用，含非零底盘位移、偏航、轮速命令或虚拟底盘标记的文件将被拒绝。

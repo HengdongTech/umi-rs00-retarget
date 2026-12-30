@@ -11,6 +11,6 @@
 可从项目根目录用现有模型解重新生成视频。
 
 ```bash
-OPENBLAS_NUM_THREADS=1 python3 render_full.py --world-dir prepared/full_replay/virtual --jobs 4 0 34 68 102 136 170 204 238 272 306
-OPENBLAS_NUM_THREADS=1 python3 full_replay.py
+OPENBLAS_NUM_THREADS=1 python3 -m umi_replay.visualization.render_full --world-dir prepared/full_replay/virtual --jobs 4 0 34 68 102 136 170 204 238 272 306
+OPENBLAS_NUM_THREADS=1 python3 -m umi_replay.visualization.full_replay
 ```

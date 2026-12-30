@@ -6,13 +6,13 @@ import time
 from pathlib import Path
 
 if os.environ.get('ROS_LOCALHOST_ONLY') != '1':
-    raise SystemExit('Use hands_034_env.bash')
+    raise SystemExit('Use umi_replay/grippers/hands_034_env.bash')
 os.environ['ROS_DOMAIN_ID']='87'
 import rclpy
 from std_msgs.msg import Bool,Float32
 from rclpy.qos import QoSProfile,ReliabilityPolicy
 sys.path.insert(0,str(Path(__file__).resolve().parents[4]))
-from hands_worker_034 import Writers, schedule
+from umi_replay.grippers.hands_worker_034 import Writers, schedule
 
 commands=schedule()
 rclpy.init(args=[])

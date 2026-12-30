@@ -2,6 +2,21 @@
 
 将 TacCap UMI 录制的左右手位姿转换为 RS00 工具目标，在 Gento Skye 上离线求解固定底盘的 17 轴轨迹。这里提供源码、测试、模型和离线轨迹。录像、原始真机日志、设备序列号和现场配置留在本地。
 
+## Python 目录与命令
+
+从项目根目录运行模块。原来的脚本参数保持不变。例如，查看第 034 集控制程序的帮助可用 `python3 -B -m umi_replay.control.control_034 --help`。控制模块依赖本机 SDK。
+
+| 目录 | 内容 |
+| --- | --- |
+| [control](umi_replay/control/) | SDK 接口、[第 034 集预检](umi_replay/control/inspect_034.py)与[回放控制](umi_replay/control/control_034.py) |
+| [planning](umi_replay/planning/) | 起点快照、过渡与轨迹定时 |
+| [kinematics](umi_replay/kinematics/) | 左右手坐标修正、机器人模型与全身逆解 |
+| [grippers](umi_replay/grippers/) | RS00 开度、负载及 ROS 进程 |
+| [validation](umi_replay/validation/) | 轨迹、网格、动力学与时序检查 |
+| [diagnostics](umi_replay/diagnostics/) | 坐标核对、反馈与停机分析 |
+| [visualization](umi_replay/visualization/) | 预览、渲染与相机对照 |
+| [tests](tests/) | 单元测试和离线回归测试 |
+
 ## 先验证左右手坐标
 
 旧版导出对两手使用相同的轴映射。对于这里的 `mirrored-v1` 数据，在 IK 前将左手工具绕局部 Z 轴转 +90°，右手转 −90°。修正保持参考点位置和指尖前向。已经修正过的目标无需重复处理。
@@ -26,7 +41,7 @@ python3 -m unittest discover -s examples/hand_axes -v
 在仓库根目录用 Python 3.10+ 和 NumPy 检查 10 集数据、网格引用以及修正前后的关节和夹爪目标。此检查无需 SDK、现场起点快照或硬件。
 
 ```bash
-python3 -m unittest -v test_public_assets
+python3 -m unittest -v tests.test_public_assets
 ```
 
 数据来源和修改说明见[轨迹说明](gento-neck-replay-10/README.md)和[模型说明](models/skye_gripper/README.md)。上游数据集的许可仅对应其数据，不覆盖其他来源的模型。
@@ -35,12 +50,12 @@ python3 -m unittest -v test_public_assets
 
 | 环节 | 入口 | 功能 |
 | --- | --- | --- |
-| 数据对照 | [audit_axes_034.py](audit_axes_034.py) | 核对原始采集坐标与旧导出 |
-| 双手换轴 | [retarget_034_offline.py](retarget_034_offline.py) | 修正第 034 集左右工具方向并离线重算 |
-| 全身 IK | [whole_body.py](whole_body.py) · [fixed_base.py](fixed_base.py) | 联合优化升降、腰部两轴、左右臂各七轴 |
-| 模型与检查 | [robot_description.py](robot_description.py) · [check_model.py](check_model.py) · [SDK 复核](verify_whole_body_sdk.py) | 构建本地模型，核对姿态、关节限位和几何间距 |
-| 时序 | [plan_034.py](plan_034.py) · [repeat_034.py](repeat_034.py) · [openings_034.py](openings_034.py) | 关节轨迹插值、末帧过渡和双爪开度同步 |
-| 反馈与执行 | [inspect_034.py](inspect_034.py) · [control_034.py](control_034.py) · [夹爪进程](hands_worker_034.py) | 项目设备专用的状态检查与回放程序 |
+| 数据对照 | [audit_axes_034.py](umi_replay/diagnostics/audit_axes_034.py) | 核对原始采集坐标与旧导出 |
+| 双手换轴 | [retarget_034_offline.py](umi_replay/kinematics/retarget_034_offline.py) | 修正第 034 集左右工具方向并离线重算 |
+| 全身 IK | [whole_body.py](umi_replay/kinematics/whole_body.py) · [fixed_base.py](umi_replay/kinematics/fixed_base.py) | 联合优化升降、腰部两轴、左右臂各七轴 |
+| 模型与检查 | [robot_description.py](umi_replay/kinematics/robot_description.py) · [check_model.py](umi_replay/validation/check_model.py) · [SDK 复核](umi_replay/validation/verify_whole_body_sdk.py) | 构建本地模型，核对姿态、关节限位和几何间距 |
+| 时序 | [plan_034.py](umi_replay/planning/plan_034.py) · [repeat_034.py](umi_replay/planning/repeat_034.py) · [openings_034.py](umi_replay/grippers/openings_034.py) | 关节轨迹插值、末帧过渡和双爪开度同步 |
+| 反馈与执行 | [inspect_034.py](umi_replay/control/inspect_034.py) · [control_034.py](umi_replay/control/control_034.py) · [夹爪进程](umi_replay/grippers/hands_worker_034.py) | 项目设备专用的状态检查与回放程序 |
 
 ## 本地依赖与范围
 

@@ -12,7 +12,7 @@
 
 ```bash
 cd /home/nvidia/Projects/umi_replay
-OPENBLAS_NUM_THREADS=1 python3 -B control_034.py --rs00-v2 --corrected --from-end --grippers --inspect
+OPENBLAS_NUM_THREADS=1 python3 -B -m umi_replay.control.control_034 --rs00-v2 --corrected --from-end --grippers --inspect
 ```
 
 下方 21:56 的固定起点用于首次回放，不能用于从修正版末帧重播。
@@ -23,7 +23,7 @@ OPENBLAS_NUM_THREADS=1 python3 -B control_034.py --rs00-v2 --corrected --from-en
 
 **第 034 集换轴修正版** · 实测起点双腕对照（本地文件） · 含过渡的 4 倍速全程预览（本地文件） · [鱼眼对照和换轴依据](prepared/skye_rs00/start_1798546946813836310/fisheye_034/README.md) · [现场操作](models/skye_gripper/README.md#修正版现场试跑)
 
-本次从 12 月 29 日 21:56 的固定实测姿态（本地文件） 起步，机器人处在上次第 034 集回放的终点附近。新版逐侧修正手持采集坐标，未改变 RS00 的法兰安装角。过渡 50.90 秒，停稳 1 秒，正片 135.48 秒，末尾保持 1 秒。已禁用原导出姿态的真机启动命令。当前预检使用 `OPENBLAS_NUM_THREADS=1 python3 -B control_034.py --rs00-v2 --corrected --inspect`。
+本次从 12 月 29 日 21:56 的固定实测姿态（本地文件） 起步，机器人处在上次第 034 集回放的终点附近。新版逐侧修正手持采集坐标，未改变 RS00 的法兰安装角。过渡 50.90 秒，停稳 1 秒，正片 135.48 秒，末尾保持 1 秒。已禁用原导出姿态的真机启动命令。当前预检使用 `OPENBLAS_NUM_THREADS=1 python3 -B -m umi_replay.control.control_034 --rs00-v2 --corrected --inspect`。
 
 **Skye v2.0 + 左右千觉 TacCap G1 RS00** · 项目 URDF（本地文件） · 独立模型包（本地文件） · 双腕装配图（本地文件） · [模型细节与终端预检](models/skye_gripper/README.md)
 
@@ -55,7 +55,7 @@ This plan uses both arms with the RS00 grippers **already secured fully open**. 
 
 停后实测姿态已偏离下列原始快照，不能直接重跑。下列方案仅适用于对应起点。不得用跳过检查或直接发送首帧的方式恢复。
 
-控制循环现改为提前唤醒、仅复制必要反馈、记录分阶段超时信息，保留 5 毫秒保护。使能前增加 10 秒空闲反馈计时测试。`python3 check_timing.py` 可离线测试调度和反馈处理，不连接设备。该测试不含实际驱动写入、UDP 和伺服响应，不能保证在真机上满足实时要求。
+控制循环现改为提前唤醒、仅复制必要反馈、记录分阶段超时信息，保留 5 毫秒保护。使能前增加 10 秒空闲反馈计时测试。`python3 -m umi_replay.validation.check_timing` 可离线测试调度和反馈处理，不连接设备。该测试不含实际驱动写入、UDP 和伺服响应，不能保证在真机上满足实时要求。
 
 ## 从 12 月 25 日实测姿态进入第 000 集
 
@@ -70,9 +70,9 @@ This plan uses both arms with the RS00 grippers **already secured fully open**. 
 
 过渡段用时 26 秒，峰值关节速度 7.41°/秒。保持 1 秒后以 10% 速度回放，全程 114.33 秒。NPZ 文件的 `command_deg` 包含过渡段和保持段，CSV 从第 27 秒的第一个目标开始。离线模型的 11,596 次采样未发现所检查连杆间的碰撞，最大位置误差 0.01134 毫米。模型不包含桌面、人员、线缆等外部物体。过渡时末端在底盘前方最远约 800 毫米。预览只显示关节中心和工具路径。
 
-仅做离线检查时使用 `python3 replay.py --from-snapshot`。生成预览时使用 `python3 preview.py --from-snapshot`。现场人员确认工具标定、急停、空载夹爪固定全开、底盘固定、完整扫掠区域清空，并正常交接 Apex 控制权后，才可使用原生 SDK 检查。即使只检查，SDK 也会请求独占控制权。不得与 Apex 争用端口，也不要强行杀掉控制进程。
+仅做离线检查时使用 `python3 -m umi_replay.control.replay --from-snapshot`。生成预览时使用 `python3 -m umi_replay.visualization.preview --from-snapshot`。现场人员确认工具标定、急停、空载夹爪固定全开、底盘固定、完整扫掠区域清空，并正常交接 Apex 控制权后，才可使用原生 SDK 检查。即使只检查，SDK 也会请求独占控制权。不得与 Apex 争用端口，也不要强行杀掉控制进程。
 
-本节方案的检查命令为 `python3 replay.py --from-snapshot --inspect 6.6.7.190`。完成现场验证且检查通过后，执行入口为 `python3 replay.py --from-snapshot --execute 6.6.7.190`。程序会再次核验姿态并等待操作员确认。下文不带此参数的命令、角度和时长仅适用于已位于原方案起点的情况。
+本节方案的检查命令为 `python3 -m umi_replay.control.replay --from-snapshot --inspect 6.6.7.190`。完成现场验证且检查通过后，执行入口为 `python3 -m umi_replay.control.replay --from-snapshot --execute 6.6.7.190`。程序会再次核验姿态并等待操作员确认。下文不带此参数的命令、角度和时长仅适用于已位于原方案起点的情况。
 
 ## Rebuild offline
 
@@ -80,12 +80,12 @@ Use the existing Orin environment with NumPy, SciPy and Pinocchio. OpenCV and FF
 
 ```bash
 cd /home/nvidia/Projects/umi_replay
-python3 replay.py
+python3 -m umi_replay.control.replay
 python3 -m unittest -v
-python3 preview.py
+python3 -m umi_replay.visualization.preview
 ```
 
-The SDK is loaded from `/home/nvidia/Desktop/1.0.7.1/00040701/00040701` with the sibling `cfg_default/robot.ini`. The previous plan used the Skye RS00 model（本地文件）, XTac meshes and installed Apex robot meshes. Current Pinocchio model paths are defined in [robot_description.py](robot_description.py).
+The SDK is loaded from `/home/nvidia/Desktop/1.0.7.1/00040701/00040701` with the sibling `cfg_default/robot.ini`. The previous plan used the Skye RS00 model（本地文件）, XTac meshes and installed Apex robot meshes. Current Pinocchio model paths are defined in [robot_description.py](umi_replay/kinematics/robot_description.py).
 
 The preview runs at source speed. Teal is the left arm and orange is the right. The head camera shows the original operator recording. The bars show recorded openings. The last action has no matching observation.
 
@@ -108,7 +108,7 @@ The arm-only replay was tested with simulated feedback and subsequently on the S
 Replace `CONTROLLER_IP` with the verified IPv4 address. Inspection requests the SDK connection, reads configuration and feedback, reports the start error and disconnects. It does not change modes, clear faults or send motion.
 
 ```bash
-python3 replay.py --inspect CONTROLLER_IP
+python3 -m umi_replay.control.replay --inspect CONTROLLER_IP
 ```
 
 ### Supervised run
@@ -116,7 +116,7 @@ python3 replay.py --inspect CONTROLLER_IP
 Only after commissioning and successful inspection, from a local interactive terminal, use
 
 ```bash
-python3 replay.py --execute CONTROLLER_IP
+python3 -m umi_replay.control.replay --execute CONTROLLER_IP
 ```
 
 The script checks the controller model, version, DOFs, limits, live IK and starting feedback. Entering `REPLAY 000` authorizes position mode and motion. Any other response cancels. Feedback is checked again before enabling the arms. The run lasts 87.33 seconds at 10% speed. Each tick sends left and right positions in succession. Python and UDP do not guarantee simultaneous delivery or hard real-time timing.

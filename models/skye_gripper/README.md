@@ -6,7 +6,7 @@
 
 ## 如何加载
 
-项目使用 `skye_replay.urdf`，网格搜索目录为本目录下的 `source/`。如需独立 ZIP，可在备有配套 SDK 配置的环境里从项目根目录运行 `python3 robot_description.py --archive` 生成。ZIP 含 103 个 STL，解压后将 `Gento_Skye_v2_RS00.urdf` 与 `meshes/` 放在同一层。Pinocchio 加载独立版几何时，向 `buildGeomFromUrdf` 传入 `package_dirs=[解压目录的绝对路径]`。两版模型仅网格路径格式不同。
+项目使用 `skye_replay.urdf`，网格搜索目录为本目录下的 `source/`。如需独立 ZIP，可在备有配套 SDK 配置的环境里从项目根目录运行 `python3 -m umi_replay.kinematics.robot_description --archive` 生成。ZIP 含 103 个 STL，解压后将 `Gento_Skye_v2_RS00.urdf` 与 `meshes/` 放在同一层。Pinocchio 加载独立版几何时，向 `buildGeomFromUrdf` 传入 `package_dirs=[解压目录的绝对路径]`。两版模型仅网格路径格式不同。
 
 ## 来源与许可
 
@@ -14,7 +14,7 @@
 
 ## 装配约定
 
-- 使用用户提供的 `/home/nvidia/Downloads/Gento Skye urdf(gripper).rar` 中的[整机文件](source/Gento%20Skye%20urdf/urdf/Gento%20Skye%20urdf.urdf)。原始文件保持不变。[生成程序](../../robot_description.py)把两侧肩部相对腰部的安装高度统一为 433.5 毫米，左肩首轴按指定 SDK 设置为 ±170°。缺失的右侧 TCP 网格沿用同包整机副本。
+- 使用用户提供的 `/home/nvidia/Downloads/Gento Skye urdf(gripper).rar` 中的[整机文件](source/Gento%20Skye%20urdf/urdf/Gento%20Skye%20urdf.urdf)。原始文件保持不变。[生成程序](../../umi_replay/kinematics/robot_description.py)把两侧肩部相对腰部的安装高度统一为 433.5 毫米，左肩首轴按指定 SDK 设置为 ±170°。缺失的右侧 TCP 网格沿用同包整机副本。
 - 每侧从 `TCP_Link` 起卸下原平行夹爪、支架和配套腕部相机，换成千觉原厂各自的左右模型，包含转接件、电机、相机和旋转手指。标准模型的 `arm_tcp_L/R` 分别与 `TCP_Link_L/R` 重合，腕部已含 95 毫米。转接件在此处绕 Z 轴旋转 180°，模型自身包含 12 毫米厚度。
 - `finger_tcp_L/R` 与各侧 `taccap_eef_link` 重合，取千觉定义的闭合指尖前端中心。相对 `arm_tcp` 平移 (−34.85, 0, 221.25775) 毫米，绕 Z 轴旋转 180°。此坐标固定，夹爪全开时指尖实际位置随转角改变。详见[千觉坐标定义](source/taccap_slave_rs00_description/docs/TACCAP_FLANGE_FRAMES-zh.md)。[平行夹爪版](PARALLEL.md)的 169.25 毫米偏移只用于原装平行夹爪。
 - 每个 RS00 的右指为主动关节，左指按 −1 倍跟随。全开时两指依次为左 −0.50474922、右 +0.50474922 弧度。所有回放检查按全开空载处理，夹爪开合目标保存在轨迹中。程序不控制夹爪、底盘、头部。
@@ -30,7 +30,7 @@
 
 ```bash
 cd /home/nvidia/Projects/umi_replay
-OPENBLAS_NUM_THREADS=1 python3 -B control_034.py --rs00-v2 --corrected --inspect
+OPENBLAS_NUM_THREADS=1 python3 -B -m umi_replay.control.control_034 --rs00-v2 --corrected --inspect
 ```
 
 起点容差为升降 ±0.09 mm、腰部 ±0.024°、手臂 ±0.045°，头部相对 (−0.107872°, −0.022604°) 各 ±0.01°。如果设备已移动，应从新的实测姿态重做过渡和验证。起点快照位于 `runs/rs00/v2_start_034_*.json`。
@@ -38,7 +38,7 @@ OPENBLAS_NUM_THREADS=1 python3 -B control_034.py --rs00-v2 --corrected --inspect
 预检通过且已核对实际安装及现场条件后，在现场终端单独执行下方命令。程序会重做约 30 秒的空闲预检。等到启动提示出现后，在 90 秒内输入 `SKYE 034` 一次并回车。提前输入、重复输入或超时均可能取消。
 
 ```bash
-OPENBLAS_NUM_THREADS=1 python3 -B control_034.py --rs00-v2 --corrected --execute
+OPENBLAS_NUM_THREADS=1 python3 -B -m umi_replay.control.control_034 --rs00-v2 --corrected --execute
 ```
 
 保持终端打开。运动中回车或 Ctrl+C 会请求停止四个轴组，软件返回值无法证明制动已完成。遇到危险立即使用硬件急停。中止后按厂家流程检查，禁止自动重启。日志位于 `runs/WHOLE_034_*.npz`。
@@ -59,7 +59,7 @@ OPENBLAS_NUM_THREADS=1 python3 -B control_034.py --rs00-v2 --corrected --execute
 
 ```bash
 cd /home/nvidia/Projects/umi_replay
-OPENBLAS_NUM_THREADS=1 python3 -B control_034.py --rs00-v2 --from-snapshot --inspect
+OPENBLAS_NUM_THREADS=1 python3 -B -m umi_replay.control.control_034 --rs00-v2 --from-snapshot --inspect
 ```
 
 若静态负载不匹配，且起点、头部、空闲状态及驱动检查通过，程序临时选择空闲诊断通道，读取控制器内部负载并恢复通道，保存到 `runs/rs00/v2_start_034_*.diagnostic.json`，随后仍会返回 BLOCKED。不会改写工具参数。需要现场确认控制器和 Apex Core 均使用适用于本机的工具配置。任何预检失败时均不得启动。以下历史起点的命令不适用于此次快照。
@@ -78,11 +78,11 @@ OPENBLAS_NUM_THREADS=1 python3 -B control_034.py --rs00-v2 --from-snapshot --ins
 cd /home/nvidia/Projects/umi_replay
 source /opt/ros/humble/setup.bash
 export OPENBLAS_NUM_THREADS=1
-python3 -B robot_description.py --archive
-python3 -B -m unittest test_skye_urdf
-python3 -B whole_body.py 34
-python3 -B verify_whole_body_sdk.py prepared/skye_rs00/ep_034.npz
-python3 -B verify_whole_body_mesh.py --dense prepared/skye_rs00/ep_034.npz
-python3 -B verify_rs00_mesh.py
-python3 -B control_034.py --rs00-v2
+python3 -B -m umi_replay.kinematics.robot_description --archive
+python3 -B -m unittest tests.test_skye_urdf
+python3 -B -m umi_replay.kinematics.whole_body 34
+python3 -B -m umi_replay.validation.verify_whole_body_sdk prepared/skye_rs00/ep_034.npz
+python3 -B -m umi_replay.validation.verify_whole_body_mesh --dense prepared/skye_rs00/ep_034.npz
+python3 -B -m umi_replay.validation.verify_rs00_mesh
+python3 -B -m umi_replay.control.control_034 --rs00-v2
 ```

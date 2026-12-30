@@ -1,6 +1,6 @@
 # Gento Skye 原平行夹爪模型存档
 
-[平行夹爪 URDF](skye_parallel.urdf) · 压缩包原始整机 URDF（本地文件） · [生成脚本](../../robot_description.py)
+[平行夹爪 URDF](skye_parallel.urdf) · 压缩包原始整机 URDF（本地文件） · [生成脚本](../../umi_replay/kinematics/robot_description.py)
 
 ![平行夹爪预览](preview.png)
 
@@ -39,7 +39,7 @@ SDK `C_SDK/Kinematics/SkyeBodyKinematics/FXSkyeBodyKinematics.cpp` 第 7 行使�
 
 ## 第 034 集逆解与对照
 
-[全身求解器](../../whole_body.py)使用 Pinocchio 计算双手正运动学和雅可比矩阵。固定底盘后，把整段轨迹的 17 轴姿态一起优化。每次迭代用阻尼最小二乘法同时减小两手的位置与旋转误差，并惩罚关节的一阶和二阶差分。程序用 SciPy 求解带状方程组。URDF 位置限位是硬边界。SDK 关节范围、腕部联动和模型自碰撞另行复核。
+[全身求解器](../../umi_replay/kinematics/whole_body.py)使用 Pinocchio 计算双手正运动学和雅可比矩阵。固定底盘后，把整段轨迹的 17 轴姿态一起优化。每次迭代用阻尼最小二乘法同时减小两手的位置与旋转误差，并惩罚关节的一阶和二阶差分。程序用 SciPy 求解带状方程组。URDF 位置限位是硬边界。SDK 关节范围、腕部联动和模型自碰撞另行复核。
 
 | 对照条件 | 模型内峰值位置误差 | 峰值姿态误差 |
 | --- | ---: | ---: |
